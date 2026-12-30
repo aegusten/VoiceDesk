@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>VoiceDesk</AssemblyName>
+    <RootNamespace>VoiceDesk.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VoiceDesk.Core\VoiceDesk.Core.csproj" />
+    <ProjectReference Include="..\VoiceDesk.Speech\VoiceDesk.Speech.csproj" />
+    <ProjectReference Include="..\VoiceDesk.Claude\VoiceDesk.Claude.csproj" />
+    <ProjectReference Include="..\VoiceDesk.Local\VoiceDesk.Local.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VoiceDesk.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Only for the picture encoder that ships with Windows. No window lives in this project. -->
+    <UseWPF>true</UseWPF>
+    <RootNamespace>VoiceDesk.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VoiceDesk.Tests" />
+  </ItemGroup>
+
+</Project>

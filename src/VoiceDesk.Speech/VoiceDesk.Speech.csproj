@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>VoiceDesk.Speech</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VoiceDesk.Core\VoiceDesk.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The voices that ship with Windows. -->
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.4" />
+    <PackageReference Include="System.Speech" Version="10.0.16" />
+    <!-- The microphone. -->
+    <PackageReference Include="NAudio.WinMM" Version="3.4.0" />
+    <!-- Speech to text on this PC: on the graphics card through Vulkan, on the processor if that fails. -->
+    <PackageReference Include="Whisper.net" Version="1.9.6" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.6" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VoiceDesk.Tests" />
+  </ItemGroup>
+
+</Project>

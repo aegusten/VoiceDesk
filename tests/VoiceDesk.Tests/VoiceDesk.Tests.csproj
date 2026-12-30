@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\VoiceDesk.Core\VoiceDesk.Core.csproj" />
+    <!-- The app's windows are built in the tests without being shown. -->
+    <ProjectReference Include="..\..\src\VoiceDesk.App\VoiceDesk.App.csproj" />
+    <ProjectReference Include="..\..\src\VoiceDesk.Claude\VoiceDesk.Claude.csproj" />
+    <ProjectReference Include="..\..\src\VoiceDesk.Speech\VoiceDesk.Speech.csproj" />
+    <ProjectReference Include="..\..\src\VoiceDesk.Local\VoiceDesk.Local.csproj" />
+    <!-- Built first so the live tests can start it. Its code is not linked in. -->
+    <ProjectReference Include="..\VoiceDesk.TestTarget\VoiceDesk.TestTarget.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="VoiceDesk.Core" />
+    <!-- WPF projects do not get System.IO for free. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+</Project>

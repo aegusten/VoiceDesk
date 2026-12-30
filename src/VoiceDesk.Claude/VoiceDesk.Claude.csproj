@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>VoiceDesk.Claude</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VoiceDesk.Core\VoiceDesk.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The small web server that hands the screen and the mouse to Claude Code. It ships with .NET, so nothing is downloaded. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VoiceDesk.Tests" />
+  </ItemGroup>
+
+</Project>

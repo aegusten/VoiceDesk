@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# The speech model is a download, not source.
+models/
+
+# Never commit run logs or screen pictures.
+logs/
+*.log
+tools/
+samples/
